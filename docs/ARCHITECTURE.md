@@ -222,6 +222,7 @@ The build treats warnings as errors: Kotlin has `allWarningsAsErrors`, and lint 
 | `scripts/emulator.sh [start\|stop] [--window]` | Boots the project's emulator (AVD `launcher-api35`, API 35 x86_64) headless, installs the debug APK and sets it as home; `stop` kills it. `--window` boots it with a window. Every `adb` call is for `emulator-5580`, so the script cannot reach a connected phone. |
 | `scripts/emulator-smoke.sh [--keep] [--tour] [--docs]` | Builds the debug APK, boots the emulator, installs and checks that the launcher is the resumed activity, shows its UI and opens the drawer (screenshots in `build/emulator-smoke/`). It holds a lock, so two checkouts never use the emulator at once. See the flags below. |
 | `scripts/install-phone.sh` | Builds the release APK and installs it on a phone over `adb`. |
+| `scripts/release-workflow-test.sh` | Checks `.github/workflows/release.yml`: `actionlint` (with shellcheck on the `run:` blocks) through `nix run`, the `v*` tag trigger, `contents: write`, and that every `uses:` is pinned to a full commit SHA. |
 
 `emulator-smoke.sh` flags:
 
@@ -237,5 +238,9 @@ The build treats warnings as errors: Kotlin has `allWarningsAsErrors`, and lint 
 | `PHONE_ADB_HOST` | `host:port` to `adb connect` to first, usually the same as `PHONE_SERIAL`. |
 | `PHONE_LAUNCH=1` | Start the launcher after installing. |
 | `PHONE_VARIANT` | `release` (the default) or `debug` for the unminified debug build. |
+
+### Releases
+
+Pushing a `v*` tag runs `.github/workflows/release.yml` on GitHub Actions. The workflow checks that the tag minus `v` equals `versionName` in `app/build.gradle.kts` and that the four repository secrets `DRAWERKIN_KEYSTORE_BASE64`, `DRAWERKIN_KEYSTORE_PASSWORD`, `DRAWERKIN_KEY_ALIAS` and `DRAWERKIN_KEY_PASSWORD` are set. It builds `assembleRelease` with the release key, fails if `apksigner` reports the debug certificate, and attaches `drawerkin-<version>.apk` to the GitHub release, with the commit subjects since the previous `v*` tag as notes. A rerun replaces the attached APK. CI builds with the runner's own Android SDK, not Nix. All actions are pinned to full commit SHAs.
 
 How the project is developed is described in the README's Development section.
