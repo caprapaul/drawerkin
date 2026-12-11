@@ -17,15 +17,15 @@ Drawerkin is an Android home-screen launcher written in Kotlin and Jetpack Compo
 
 ## Features
 
-- [Drawers](docs/USER_GUIDE.md#home-and-drawers): add, arrange and edit your own screens, with a layout grid and an edit mode.
-- [Gestures](docs/USER_GUIDE.md#gestures): choose which gesture leads from one drawer to another.
-- [App boxes](docs/USER_GUIDE.md#app-boxes): resizable boxes of apps that you can dock or put on a drawer.
-- [Folders](docs/USER_GUIDE.md#folders): group apps into folders with their own look and settings.
-- [Groups](docs/USER_GUIDE.md#groups): collect apps in groups, including dynamic groups and a Hidden group.
-- [Apps and items](docs/USER_GUIDE.md#apps-and-items): app menus, pinned shortcuts, item looks and widgets.
-- [Search](docs/USER_GUIDE.md#search): ranked app search, search targets, keyword mode and quick results.
-- [Private space and work apps](docs/USER_GUIDE.md#private-space-and-work-apps): private space and work profile apps.
-- [Settings](docs/USER_GUIDE.md#settings): themes, backup and the permissions the launcher may ask for.
+- [Drawers](docs/guide/home-and-drawers.md): add, arrange and edit your own screens, with a layout grid and an edit mode.
+- [Gestures](docs/guide/gestures.md): choose which gesture leads from one drawer to another.
+- [App boxes](docs/guide/app-boxes.md): resizable boxes of apps that you can dock or put on a drawer.
+- [Folders](docs/guide/folders.md): group apps into folders with their own look and settings.
+- [Groups](docs/guide/groups.md): collect apps in groups, including dynamic groups and a Hidden group.
+- [Apps and items](docs/guide/apps-and-items.md): app menus, pinned shortcuts, item looks and widgets.
+- [Search](docs/guide/search.md): ranked app search, search targets, keyword mode and quick results.
+- [Private space and work apps](docs/guide/private-space-and-work-apps.md): private space and work profile apps.
+- [Settings](docs/guide/settings.md): themes, backup and the permissions the launcher may ask for.
 
 ## Install
 

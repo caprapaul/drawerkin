@@ -355,7 +355,7 @@ if [ "$tour" = 1 ]; then
   printf '%s\n' "${tour_files[@]}"
 fi
 
-# ---- --docs: the six screenshots for README.md and docs/USER_GUIDE.md, on the demo layout in Light ----
+# ---- --docs: the six screenshots for README.md and the user guide pages in docs/guide/, on the demo layout in Light ----
 
 # Install the demo layout as the launcher's prefs, keeping what was there to put back, then start the launcher on it.
 seed_demo() {
