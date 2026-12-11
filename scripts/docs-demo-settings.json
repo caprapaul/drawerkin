@@ -1,0 +1,403 @@
+{
+  "v": 7,
+  "themeMode": "System",
+  "wallpaperColors": true,
+  "themedIcons": false,
+  "drawers": [
+    {
+      "id": "home",
+      "name": "Home",
+      "gestures": {
+        "SwipeUp": "apps"
+      },
+      "background": {
+        "type": "theme"
+      },
+      "items": [
+        {
+          "type": "appBox",
+          "box": "b1",
+          "col": 0,
+          "row": 0,
+          "w": 24,
+          "h": 14
+        },
+        {
+          "type": "appBox",
+          "box": "b2",
+          "col": 0,
+          "row": 14,
+          "w": 6,
+          "h": 6
+        },
+        {
+          "type": "app",
+          "key": "com.android.dialer/com.android.dialer.main.impl.MainActivity",
+          "col": 6,
+          "row": 14,
+          "w": 6,
+          "h": 6
+        }
+      ],
+      "grid": {
+        "iconSize": "Medium",
+        "showLabels": true
+      },
+      "search": {
+        "engine": "Google",
+        "customUrl": "",
+        "targets": [
+          {
+            "id": "youtube",
+            "name": "YouTube",
+            "url": "https://www.youtube.com/results?search_query=%s",
+            "keyword": "yt",
+            "enabled": true
+          },
+          {
+            "id": "maps",
+            "name": "Maps",
+            "url": "https://www.google.com/maps/search/?api=1&query=%s",
+            "keyword": "maps",
+            "enabled": true
+          },
+          {
+            "id": "play",
+            "name": "Play Store",
+            "url": "https://play.google.com/store/search?q=%s&c=apps",
+            "keyword": "play",
+            "enabled": true
+          },
+          {
+            "id": "wikipedia",
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Special:Search?search=%s",
+            "keyword": "wiki",
+            "enabled": true
+          }
+        ],
+        "look": {
+          "showIcon": true,
+          "showHint": true
+        },
+        "withStyle": "Icons",
+        "quick": {
+          "calculator": true,
+          "shortcuts": true,
+          "settings": true,
+          "shortcutsOff": []
+        },
+        "barLook": {
+          "showTitle": false,
+          "style": "Bare",
+          "opaque": false,
+          "scroll": "Auto",
+          "snap": "Free"
+        },
+        "withLook": {
+          "showTitle": false,
+          "style": "Bare",
+          "opaque": false,
+          "scroll": "Auto",
+          "snap": "Free"
+        },
+        "quickLook": {
+          "showTitle": false,
+          "style": "Bare",
+          "opaque": false,
+          "scroll": "Auto",
+          "snap": "Free"
+        }
+      }
+    },
+    {
+      "id": "apps",
+      "name": "Apps",
+      "gestures": {
+        "SwipeDown": "home"
+      },
+      "background": {
+        "type": "theme"
+      },
+      "items": [
+        {
+          "type": "search",
+          "col": 0,
+          "row": 0,
+          "w": 24,
+          "h": 4
+        },
+        {
+          "type": "appBox",
+          "box": "allApps",
+          "col": 0,
+          "row": 4,
+          "w": 24,
+          "h": 52
+        }
+      ],
+      "grid": {
+        "iconSize": "Medium",
+        "showLabels": true
+      },
+      "search": {
+        "engine": "Google",
+        "customUrl": "",
+        "targets": [
+          {
+            "id": "youtube",
+            "name": "YouTube",
+            "url": "https://www.youtube.com/results?search_query=%s",
+            "keyword": "yt",
+            "enabled": true
+          },
+          {
+            "id": "maps",
+            "name": "Maps",
+            "url": "https://www.google.com/maps/search/?api=1&query=%s",
+            "keyword": "maps",
+            "enabled": true
+          },
+          {
+            "id": "play",
+            "name": "Play Store",
+            "url": "https://play.google.com/store/search?q=%s&c=apps",
+            "keyword": "play",
+            "enabled": true
+          },
+          {
+            "id": "wikipedia",
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Special:Search?search=%s",
+            "keyword": "wiki",
+            "enabled": true
+          }
+        ],
+        "look": {
+          "showIcon": true,
+          "showHint": true
+        },
+        "withStyle": "Icons",
+        "quick": {
+          "calculator": true,
+          "shortcuts": true,
+          "settings": true,
+          "shortcutsOff": []
+        },
+        "barLook": {
+          "showTitle": false,
+          "style": "Bare",
+          "opaque": false,
+          "scroll": "Auto",
+          "snap": "Free"
+        },
+        "withLook": {
+          "showTitle": false,
+          "style": "Bare",
+          "opaque": false,
+          "scroll": "Auto",
+          "snap": "Free"
+        },
+        "quickLook": {
+          "showTitle": false,
+          "style": "Bare",
+          "opaque": false,
+          "scroll": "Auto",
+          "snap": "Free"
+        }
+      },
+      "keyboard": [
+        {
+          "type": "search",
+          "col": 0,
+          "row": 0,
+          "w": 24,
+          "h": 4
+        },
+        {
+          "type": "searchWith",
+          "col": 0,
+          "row": 4,
+          "w": 24,
+          "h": 6
+        },
+        {
+          "type": "appBox",
+          "box": "allApps",
+          "col": 0,
+          "row": 10,
+          "w": 24,
+          "h": 28
+        }
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "id": "personal",
+      "name": "Personal"
+    },
+    {
+      "id": "work",
+      "name": "Work"
+    },
+    {
+      "id": "private",
+      "name": "Private space"
+    },
+    {
+      "id": "recent",
+      "name": "Recent",
+      "dynamic": {
+        "pick": "RecentlyUsed",
+        "show": "RecentlyUsed",
+        "max": 8,
+        "sources": [
+          "personal",
+          "work",
+          "private"
+        ]
+      }
+    },
+    {
+      "id": "new",
+      "name": "New",
+      "dynamic": {
+        "pick": "NewestInstalled",
+        "show": "NewestInstalled",
+        "max": 8,
+        "sources": [
+          "personal",
+          "work",
+          "private"
+        ]
+      }
+    },
+    {
+      "id": "g1",
+      "name": "Everyday",
+      "apps": [
+        "com.android.deskclock/com.android.deskclock.DeskClock",
+        "com.android.calendar/com.android.calendar.AllInOneActivity",
+        "com.android.messaging/com.android.messaging.ui.conversationlist.ConversationListActivity",
+        "com.android.contacts/com.android.contacts.activities.PeopleActivity",
+        "com.android.settings/com.android.settings.Settings",
+        "com.android.quicksearchbox/com.android.quicksearchbox.SearchActivity"
+      ]
+    },
+    {
+      "id": "g2",
+      "name": "Media",
+      "apps": [
+        "com.android.gallery3d/com.android.gallery3d.app.GalleryActivity",
+        "com.android.camera2/com.android.camera.CameraLauncher",
+        "com.android.documentsui/com.android.documentsui.LauncherActivity"
+      ]
+    },
+    {
+      "id": "hidden",
+      "name": "Hidden",
+      "apps": []
+    }
+  ],
+  "hidePrivateSpaceWhenLocked": false,
+  "pauseWorkOnLock": false,
+  "askBiometricsForWork": false,
+  "appBoxes": [
+    {
+      "id": "allApps",
+      "name": "All apps",
+      "kind": {
+        "type": "list",
+        "groups": [
+          "personal",
+          "work",
+          "private"
+        ],
+        "tabs": false,
+        "ordered": true
+      },
+      "look": {
+        "style": "Bare",
+        "showTitle": false,
+        "iconSize": "Medium",
+        "showLabels": true,
+        "columns": "Auto",
+        "scroll": "Auto",
+        "opaque": false,
+        "snap": "Page"
+      },
+      "rows": 9,
+      "dockOn": []
+    },
+    {
+      "id": "b1",
+      "name": "Everyday",
+      "kind": {
+        "type": "freeGrid",
+        "cells": {
+          "com.android.deskclock/com.android.deskclock.DeskClock": [
+            0,
+            0
+          ],
+          "com.android.calendar/com.android.calendar.AllInOneActivity": [
+            1,
+            0
+          ],
+          "com.android.messaging/com.android.messaging.ui.conversationlist.ConversationListActivity": [
+            2,
+            0
+          ],
+          "com.android.contacts/com.android.contacts.activities.PeopleActivity": [
+            3,
+            0
+          ],
+          "com.android.settings/com.android.settings.Settings": [
+            0,
+            1
+          ],
+          "com.android.quicksearchbox/com.android.quicksearchbox.SearchActivity": [
+            1,
+            1
+          ]
+        },
+        "group": "g1"
+      },
+      "look": {
+        "style": "Card",
+        "showTitle": true,
+        "iconSize": "Medium",
+        "showLabels": true,
+        "columns": "Auto",
+        "scroll": "Auto",
+        "opaque": false,
+        "snap": "Page"
+      },
+      "rows": 3,
+      "dockOn": []
+    },
+    {
+      "id": "b2",
+      "name": "Media",
+      "kind": {
+        "type": "folder",
+        "icon": "grid",
+        "ownsGroup": true,
+        "group": "g2"
+      },
+      "look": {
+        "style": "Bare",
+        "showTitle": false,
+        "iconSize": "Medium",
+        "showLabels": true,
+        "columns": "Auto",
+        "scroll": "Auto",
+        "opaque": false,
+        "snap": "Page"
+      },
+      "rows": 3,
+      "dockOn": []
+    }
+  ],
+  "widgetLooks": []
+}

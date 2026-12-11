@@ -1,0 +1,12 @@
+.claude/worktrees/
+.gradle/
+build/
+local.properties
+.idea/
+*.iml
+result
+.phone.env
+*.jks
+*.keystore
+*.p12
+keystore.properties

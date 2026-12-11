@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Launcher" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowShowWallpaper">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:colorBackgroundCacheHint">@null</item>
+    </style>
+
+    <!-- Launcher settings: the platform's opaque dark window (no wallpaper behind it, no white flash in dark mode). -->
+    <style name="Theme.Launcher.Settings" parent="android:Theme.Material.NoActionBar" />
+
+    <!--
+        The pin confirm dialog: drawn over the app that asked, without a title or a background of its own (the
+        platform's translucent theme sets both), so that app stays in view.
+    -->
+    <style name="Theme.Launcher.PinItem" parent="android:Theme.Translucent.NoTitleBar" />
+</resources>
