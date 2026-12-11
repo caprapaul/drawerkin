@@ -80,6 +80,9 @@ case "$VARIANT" in
 esac
 APK="$ROOT/app/build/outputs/apk/$VARIANT/app-$VARIANT.apk"
 
+# A shell that exports the release-signing variables would sign this build with the release key,
+# which won't install over the debug-signed one on the phone.
+unset DRAWERKIN_KEYSTORE DRAWERKIN_KEYSTORE_PASSWORD DRAWERKIN_KEY_ALIAS DRAWERKIN_KEY_PASSWORD
 (cd "$ROOT" && ./gradlew "$TASK")
 [[ -f "$APK" ]] || die "build did not produce $APK"
 

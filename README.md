@@ -49,7 +49,7 @@ The APK is `app/build/outputs/apk/debug/app-debug.apk`. Install it on a connecte
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
 
-`scripts/install-phone.sh` builds and installs the release build. It is signed with the debug key, so use it for local installs only.
+`scripts/install-phone.sh` builds and installs the release build. It builds without the `DRAWERKIN_*` signing variables, so the APK is signed with the debug key and is for local installs only. The release build is signed with the release key when those variables are set (see [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)). A debug-signed build can't be installed over a release-signed install: uninstall first.
 
 Run the unit tests with `./gradlew testDebugUnitTest`, and the full checks with `scripts/gate.sh`. See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the rest.
 

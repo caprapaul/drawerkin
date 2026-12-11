@@ -4,6 +4,29 @@ plugins {
     alias(libs.plugins.roborazzi)
 }
 
+val releaseSigningVars = listOf(
+    "DRAWERKIN_KEYSTORE",
+    "DRAWERKIN_KEYSTORE_PASSWORD",
+    "DRAWERKIN_KEY_ALIAS",
+    "DRAWERKIN_KEY_PASSWORD",
+)
+val releaseSigningEnv = releaseSigningVars.associateWith {
+    providers.environmentVariable(it).orElse("").get()
+}
+val releaseSigningMissing = releaseSigningEnv.filterValues { it.isEmpty() }.keys
+val releaseSigningComplete = releaseSigningMissing.isEmpty()
+if (!releaseSigningComplete && releaseSigningMissing.size < releaseSigningVars.size) {
+    throw GradleException(
+        "Release signing needs all of ${releaseSigningVars.joinToString()}; " +
+            "missing or empty: ${releaseSigningMissing.joinToString()}",
+    )
+}
+if (releaseSigningComplete && !file(releaseSigningEnv.getValue("DRAWERKIN_KEYSTORE")).isFile) {
+    throw GradleException(
+        "DRAWERKIN_KEYSTORE points at no file: ${releaseSigningEnv.getValue("DRAWERKIN_KEYSTORE")}",
+    )
+}
+
 android {
     namespace = "com.paul.launcher"
     compileSdk = 36
@@ -16,6 +39,17 @@ android {
         versionName = "0.1.0"
     }
 
+    signingConfigs {
+        if (releaseSigningComplete) {
+            create("release") {
+                storeFile = file(releaseSigningEnv.getValue("DRAWERKIN_KEYSTORE"))
+                storePassword = releaseSigningEnv.getValue("DRAWERKIN_KEYSTORE_PASSWORD")
+                keyAlias = releaseSigningEnv.getValue("DRAWERKIN_KEY_ALIAS")
+                keyPassword = releaseSigningEnv.getValue("DRAWERKIN_KEY_PASSWORD")
+            }
+        }
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = true
@@ -24,9 +58,10 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro",
             )
-            // The debug key is for local installs only: the APK installs over the debug build
-            // and no keystore is needed. Not a distributable signature.
-            signingConfig = signingConfigs.getByName("debug")
+            // The release key when all four DRAWERKIN_* variables are set (a partial set fails
+            // the configuration, so CI never publishes a debug-signed APK). With none set, the
+            // debug key: local installs only, no keystore needed, not a distributable signature.
+            signingConfig = signingConfigs.getByName(if (releaseSigningComplete) "release" else "debug")
         }
     }
 
