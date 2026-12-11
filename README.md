@@ -29,7 +29,7 @@ Drawerkin is an Android home-screen launcher written in Kotlin and Jetpack Compo
 
 ## Install
 
-Signed APKs will be published on this repository's [Releases page](../../releases). No release is published yet, so until then [build from source](#build-from-source).
+Signed APKs are on this repository's [Releases page](../../releases): each release has a `drawerkin-<version>.apk`. Alternatively, [build from source](#build-from-source).
 
 The launcher needs Android 8.0 (API 26) or newer. To make it your home app, press the Home button and choose **Drawerkin** with "Always". If Android doesn't ask, open the Android Settings app, go to **Apps** > **Default apps** and set **Home app** to Drawerkin.
 
